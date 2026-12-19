@@ -1,0 +1,181 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-a012-3456789abcdef",
+    "name": "Album Laminas API (Saint Seiya)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Álbumes",
+      "item": [
+        {
+          "name": "Listar álbumes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/albumes"
+          }
+        },
+        {
+          "name": "Obtener álbum por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/albumes/1"
+          }
+        },
+        {
+          "name": "Crear álbum",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Saint Seiya: Las 12 Casas\",\n  \"editorial\": \"Panini\",\n  \"fechaLanzamiento\": \"2025-05-01\",\n  \"totalLaminas\": 120,\n  \"descripcion\": \"Álbum oficial de la saga del Santuario\"\n}"
+            },
+            "url": "{{baseUrl}}/api/albumes"
+          }
+        },
+        {
+          "name": "Actualizar álbum",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Saint Seiya: Las 12 Casas (Edición Especial)\",\n  \"editorial\": \"Panini\",\n  \"fechaLanzamiento\": \"2025-05-01\",\n  \"totalLaminas\": 120,\n  \"descripcion\": \"Álbum oficial actualizado\"\n}"
+            },
+            "url": "{{baseUrl}}/api/albumes/1"
+          }
+        },
+        {
+          "name": "Resumen del álbum",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/albumes/1/resumen"
+          }
+        },
+        {
+          "name": "Eliminar álbum",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "url": "{{baseUrl}}/api/albumes/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Láminas",
+      "item": [
+        {
+          "name": "Listar láminas del álbum",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/albumes/1/laminas"
+          }
+        },
+        {
+          "name": "Obtener lámina por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/laminas/1"
+          }
+        },
+        {
+          "name": "Crear lámina",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 1,\n  \"nombre\": \"Seiya de Pegaso\",\n  \"tipo\": \"HOLOGRAFICA\",\n  \"saga\": \"BRONCE\",\n  \"cantidad\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/albumes/1/laminas"
+          }
+        },
+        {
+          "name": "Carga masiva de láminas (batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"laminas\": [\n    {\n      \"numero\": 2,\n      \"nombre\": \"Shiryu de Dragón\",\n      \"tipo\": \"COMUN\",\n      \"saga\": \"BRONCE\",\n      \"cantidad\": 1\n    },\n    {\n      \"numero\": 3,\n      \"nombre\": \"Hyoga de Cisne\",\n      \"tipo\": \"ESPECIAL\",\n      \"saga\": \"BRONCE\",\n      \"cantidad\": 3\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/albumes/1/laminas/batch"
+          }
+        },
+        {
+          "name": "Actualizar lámina",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 1,\n  \"nombre\": \"Seiya de Pegaso (Armadura Dorada)\",\n  \"tipo\": \"LIMITADA\",\n  \"saga\": \"BRONCE\",\n  \"cantidad\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/laminas/1"
+          }
+        },
+        {
+          "name": "Listar láminas faltantes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/albumes/1/laminas/faltantes"
+          }
+        },
+        {
+          "name": "Listar láminas repetidas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/albumes/1/laminas/repetidas"
+          }
+        },
+        {
+          "name": "Eliminar lámina",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "X-Usuario", "value": "Jose_Flores" }
+            ],
+            "url": "{{baseUrl}}/api/laminas/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auditoría",
+      "item": [
+        {
+          "name": "Consultar historial de auditoría",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auditoria"
+          }
+        }
+      ]
+    }
+  ]
+}
