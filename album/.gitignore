@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Base de datos local H2, archivos subidos y logs ###
+data/
+uploads/
+*.log
+.env
+.env.*
+
+### Sistema operativo ###
+.DS_Store
+Thumbs.db

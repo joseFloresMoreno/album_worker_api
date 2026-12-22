@@ -1,0 +1,27 @@
+# Material de clase, enunciados, rúbricas e informes
+*.pdf
+*.docx
+*.doc
+*.zip
+Unidad 4/
+
+# Compilación, dependencias y archivos locales del proyecto
+target/
+build/
+data/
+uploads/
+*.log
+.env
+.env.*
+
+# IDEs y editores
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
